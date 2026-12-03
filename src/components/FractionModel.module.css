@@ -1,7 +1,7 @@
 .figure { margin: 0; display: grid; place-items: center; width: min(100%, 26rem); }
-.svg { width: min(100%, 22rem); max-height: 17rem; overflow: visible; filter: drop-shadow(0 9px 12px rgba(69, 38, 143, .10)); }
-.empty { fill: #f0f2f7; stroke: var(--navy); stroke-width: 2.4; }
-.selected { fill: var(--purple-2); stroke: var(--navy); stroke-width: 2.4; }
+.svg { width: min(100%, 22rem); max-height: 17rem; overflow: visible; filter: drop-shadow(0 12px 18px rgba(15, 36, 57, .12)); }
+.empty { fill: #f4efe3; stroke: var(--navy); stroke-width: 2.4; }
+.selected { fill: var(--cobalt); stroke: var(--navy); stroke-width: 2.4; }
 .check { fill: none; stroke: white; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
 .interactive { cursor: pointer; outline: none; }
 .interactive:hover > *:first-child { filter: brightness(.97); }

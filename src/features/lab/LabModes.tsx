@@ -112,24 +112,25 @@ export function EquivalenceWallLab({
         </div>
 
         <div className={styles.slicerVisual}>
-          <svg viewBox="0 0 600 170" role="img" aria-label={`${base.n}/${base.d} kesri ${factor} ile genişletilerek ${expandedN}/${expandedD} elde edildi.`}>
-            <text x="10" y="22" fontSize="14" fontWeight="800" fill="#54406e">
+          <svg viewBox="0 0 600 176" role="img" aria-label={`${base.n}/${base.d} kesri ${factor} ile genişletilerek ${expandedN}/${expandedD} elde edildi.`}>
+            <text x="10" y="22" fontSize="14" fontWeight="900" fill="#0f2439">
               Başlangıç: {base.n}/{base.d}
             </text>
             {Array.from({ length: base.d }, (_, i) => (
               <rect
                 key={`top-${i}`}
-                x={10 + (i * 580) / base.d}
+                x={10 + (i * 580) / base.d + 1}
                 y="30"
-                width={580 / base.d}
+                width={580 / base.d - 2}
                 height="46"
-                fill={i < base.n ? '#20b985' : '#e8f7f2'}
-                stroke="#144b3c"
+                rx="8"
+                fill={i < base.n ? '#138a63' : '#f2ede2'}
+                stroke="#0f2439"
                 strokeWidth="2"
               />
             ))}
 
-            <text x="10" y="102" fontSize="14" fontWeight="800" fill="#0d2a5e">
+            <text x="10" y="104" fontSize="14" fontWeight="900" fill="#0f2439">
               Genişletilmiş (×{factor}): {expandedN}/{expandedD}
             </text>
             {Array.from({ length: expandedD }, (_, i) => {
@@ -139,13 +140,14 @@ export function EquivalenceWallLab({
               return (
                 <motion.rect
                   key={`bot-${expandedD}-${i}`}
-                  x={x}
-                  y="110"
-                  width={w}
+                  x={x + 1}
+                  y="112"
+                  width={Math.max(3, w - 2)}
                   height="48"
-                  fill={active ? '#7138ef' : '#efeafd'}
-                  stroke="#352554"
-                  strokeWidth="1.5"
+                  rx="7"
+                  fill={active ? '#1d5bd6' : '#f2ede2'}
+                  stroke="#0f2439"
+                  strokeWidth="1.6"
                   initial={reducedMotion ? false : { opacity: 0.4, scaleY: 0.88 }}
                   animate={{ opacity: 1, scaleY: 1 }}
                   transition={{ duration: reducedMotion ? 0 : 0.22 }}
@@ -154,12 +156,12 @@ export function EquivalenceWallLab({
             })}
             <line
               x1={10 + (580 * base.n) / base.d}
-              y1="28"
+              y1="26"
               x2={10 + (580 * base.n) / base.d}
-              y2="162"
-              stroke="#0d2a5e"
-              strokeWidth="3"
-              strokeDasharray="5 4"
+              y2="166"
+              stroke="#e85d2a"
+              strokeWidth="3.5"
+              strokeDasharray="6 4"
             />
           </svg>
         </div>
@@ -169,7 +171,7 @@ export function EquivalenceWallLab({
         <div className={styles.labHeader}>
           <div>
             <h2 id="wall-title">İnteraktif kesir duvarı</h2>
-            <p>Şeritlerdeki parçalara dokun ve hizalama çizgisiyle denk kesirleri aynı dikey çizgide yakala.</p>
+            <p>Şeritlerdeki parçalara dokun ve pirinç lazer kılavuz çizgisiyle denk kesirleri aynı dikey hizada yakala.</p>
           </div>
           <div className={styles.pillRow} role="group" aria-label="Hizalama çizgisi">
             {guideMarks.map((mark) => (
@@ -182,7 +184,7 @@ export function EquivalenceWallLab({
                   setGuideValue(mark.value)
                   if (mark.value > 0) {
                     const matches = wallDenominators
-                      .filter((d) => Math.abs((Math.round(mark.value * d) / d) - mark.value) < 1e-6)
+                      .filter((d) => Math.abs(Math.round(mark.value * d) / d - mark.value) < 1e-6)
                       .map((d) => `${Math.round(mark.value * d)}/${d}`)
                     onProofChange(`Hizalama çizgisi ${mark.label} konumunda denk kesirleri yakaladı: ${matches.join(' = ')}.`)
                   }
@@ -197,33 +199,38 @@ export function EquivalenceWallLab({
         <div className={styles.wallWrap}>
           {wallDenominators.map((d) => {
             const count = wallCounts[d] ?? 0
-            const exactMatch = guideValue > 0 && Math.abs((count / d) - guideValue) < 1e-6
+            const exactMatch = guideValue > 0 && Math.abs(count / d - guideValue) < 1e-6
             return (
               <div className={styles.wallRow} key={d}>
                 <span className={styles.wallLabel}>
                   {count}/{d}
                 </span>
-                <div className={styles.wallTrack} style={{ gridTemplateColumns: `repeat(${d}, minmax(0, 1fr))` }}>
-                  {Array.from({ length: d }, (_, idx) => {
-                    const active = idx < count
-                    const cls = active
-                      ? exactMatch
-                        ? `${styles.wallCell} ${styles.wallCellMatch}`
-                        : `${styles.wallCell} ${styles.wallCellActive}`
-                      : styles.wallCell
-                    return (
-                      <button
-                        key={idx}
-                        type="button"
-                        className={cls}
-                        aria-label={`${d} parçalık şeritte ${idx + 1}. parça`}
-                        aria-pressed={active}
-                        onClick={() => toggleWallCell(d, idx)}
-                      >
-                        {d <= 8 ? `1/${d}` : ''}
-                      </button>
-                    )
-                  })}
+                <div className={styles.wallTrackOuter}>
+                  <div className={styles.wallTrack} style={{ gridTemplateColumns: `repeat(${d}, minmax(0, 1fr))` }}>
+                    {Array.from({ length: d }, (_, idx) => {
+                      const active = idx < count
+                      const cls = active
+                        ? exactMatch
+                          ? `${styles.wallCell} ${styles.wallCellMatch}`
+                          : `${styles.wallCell} ${styles.wallCellActive}`
+                        : styles.wallCell
+                      return (
+                        <button
+                          key={idx}
+                          type="button"
+                          className={cls}
+                          aria-label={`${d} parçalık şeritte ${idx + 1}. parça`}
+                          aria-pressed={active}
+                          onClick={() => toggleWallCell(d, idx)}
+                        >
+                          {d <= 8 ? `1/${d}` : ''}
+                        </button>
+                      )
+                    })}
+                  </div>
+                  {guideValue > 0 && (
+                    <span className={styles.laserGuide} style={{ left: `${guideValue * 100}%` }} aria-hidden="true" />
+                  )}
                 </div>
               </div>
             )
@@ -267,7 +274,7 @@ export function DecimalPercentLab({
       <div className={styles.labHeader}>
         <div>
           <h2 id="percent-lab-title">Yüzlük, ondalık ve yüzde atölyesi</h2>
-          <p>100 karelik kartta seçimi değiştir; kesir, ondalık ve % gösterimlerinin birlikte nasıl güncellendiğini izle.</p>
+          <p>100 seramik karoluk mozaik tablada seçimi değiştir; kesir, ondalık ve % gösterimlerini birlikte izle.</p>
         </div>
         <div className={styles.pillRow} role="group" aria-label="Hazır kesir şablonları">
           {presets.map((preset) => (
@@ -287,11 +294,12 @@ export function DecimalPercentLab({
       <div className={styles.percentGridLayout}>
         <div>
           <svg
-            viewBox="0 0 310 310"
+            viewBox="0 0 316 316"
             className={styles.hundredSvg}
             role="img"
             aria-label={`100 eş karelik yüzlük kartta ${count} kare seçili; ${formatDecimalTr(count, 100)} ve ${formatPercentTr(count, 100)}.`}
           >
+            <rect x="4" y="4" width="308" height="308" rx="14" fill="#e6dece" stroke="#c8bda5" strokeWidth="2" />
             {Array.from({ length: 100 }, (_, i) => {
               const col = i % 10
               const row = Math.floor(i / 10)
@@ -299,12 +307,13 @@ export function DecimalPercentLab({
               return (
                 <rect
                   key={i}
-                  x={10 + col * 29}
-                  y={10 + row * 29}
-                  width="29"
-                  height="29"
-                  fill={active ? '#7138ef' : '#f1ecfa'}
-                  stroke="#352554"
+                  x={13 + col * 29 + 0.8}
+                  y={13 + row * 29 + 0.8}
+                  width="27.4"
+                  height="27.4"
+                  rx="4"
+                  fill={active ? '#1d5bd6' : '#fffdf8'}
+                  stroke="#0f2439"
                   strokeWidth="1"
                   style={{ cursor: 'pointer' }}
                   onClick={() => updateCount(i + 1 === count ? i : i + 1)}
@@ -312,7 +321,7 @@ export function DecimalPercentLab({
               )
             })}
           </svg>
-          <div className={styles.pillRow} style={{ justifyContent: 'center', marginTop: '.75rem' }}>
+          <div className={styles.pillRow} style={{ justifyContent: 'center', marginTop: '.85rem' }}>
             <button type="button" className="button secondary" onClick={() => updateCount(count + 10)} disabled={count === 100}>
               +10 kare (1 satır)
             </button>
@@ -348,17 +357,17 @@ export function DecimalPercentLab({
             <strong>{formatPercentTr(count, 100)}</strong>
           </div>
           <svg viewBox="0 0 320 68" role="img" aria-label={`0 ile 1 arasında ${formatDecimalTr(count, 100)} noktası`}>
-            <line x1="20" y1="28" x2="300" y2="28" stroke="#352554" strokeWidth="3" />
-            <line x1="20" y1="28" x2={20 + (280 * count) / 100} y2="28" stroke="#20b985" strokeWidth="8" strokeLinecap="round" />
+            <line x1="20" y1="28" x2="300" y2="28" stroke="#0f2439" strokeWidth="3" />
+            <line x1="20" y1="28" x2={20 + (280 * count) / 100} y2="28" stroke="#138a63" strokeWidth="8" strokeLinecap="round" />
             {[0, 0.25, 0.5, 0.75, 1].map((tick) => (
               <g key={tick}>
-                <line x1={20 + 280 * tick} y1="19" x2={20 + 280 * tick} y2="37" stroke="#352554" strokeWidth="2" />
-                <text x={20 + 280 * tick} y="55" textAnchor="middle" fontSize="12" fontWeight="800" fill="#53647c">
+                <line x1={20 + 280 * tick} y1="19" x2={20 + 280 * tick} y2="37" stroke="#0f2439" strokeWidth="2" />
+                <text x={20 + 280 * tick} y="55" textAnchor="middle" fontSize="12" fontWeight="800" fill="#475b70">
                   {String(tick).replace('.', ',')}
                 </text>
               </g>
             ))}
-            <circle cx={20 + (280 * count) / 100} cy="28" r="7" fill="#7138ef" stroke="white" strokeWidth="2" />
+            <circle cx={20 + (280 * count) / 100} cy="28" r="7.5" fill="#e85d2a" stroke="white" strokeWidth="2.5" />
           </svg>
         </div>
       </div>

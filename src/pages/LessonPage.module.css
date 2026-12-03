@@ -15,8 +15,8 @@
 .stepVisited > span { background: var(--mint-soft); color: #128160; }
 .stepActive { border-color: var(--purple); background: var(--purple-soft); color: var(--purple); box-shadow: 0 6px 16px rgba(113,56,239,.10); }
 .stepActive > span { background: var(--purple); color: white; }
-.scene { min-height: 540px; border: 1px solid var(--line); border-radius: 24px; background: white; box-shadow: var(--shadow-card); overflow: hidden; outline: none; }
-.storyGrid, .conceptGrid { min-height: 540px; display: grid; grid-template-columns: 1.05fr .95fr; }
+.scene { min-height: 540px; padding: 6px; border: 1.5px solid var(--bezel-border); border-radius: 28px; background: var(--bezel); box-shadow: var(--shadow-bezel); overflow: hidden; outline: none; }
+.storyGrid, .conceptGrid { min-height: 528px; border-radius: 22px; background: white; overflow: hidden; display: grid; grid-template-columns: 1.05fr .95fr; }
 .storyCopy, .conceptCopy { padding: clamp(1.5rem, 4vw, 3.5rem); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
 .stepKicker { display: inline-flex; align-items: center; gap: .45rem; color: var(--purple); font-size: .78rem; font-weight: 900; }
 .storyCopy h2, .conceptCopy h2, .practiceHeading h2, .quiz h2 { margin: .65rem 0 .5rem; color: var(--navy); font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.15rem); line-height: .98; letter-spacing: -.025em; text-wrap: balance; }

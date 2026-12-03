@@ -125,6 +125,7 @@ test('oynatma durur ve azaltılmış hareket aynı sahneleri sunar', async ({ pa
 
 test('360, 768 ve 1280 pikselde yatay taşma yok', async ({ page }) => {
   const routes = [
+    '/',
     '/ogren',
     '/ogren?sinif=4',
     '/ogren?sinif=5',

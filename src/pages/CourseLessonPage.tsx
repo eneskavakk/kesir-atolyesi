@@ -232,8 +232,8 @@ function CourseLessonContent({ course, lesson }: { course: GradeCourseInfo; less
                             y="5"
                             width={(positions[i + 1] ?? 300) - x}
                             height="80"
-                            fill={i === 0 ? '#7138ef' : '#eee8fa'}
-                            stroke="#352554"
+                            fill={i === 0 ? '#1d5bd6' : '#f3efe4'}
+                            stroke="#0f2439"
                             strokeWidth="2"
                           />
                         ))}

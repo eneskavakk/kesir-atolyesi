@@ -12,47 +12,100 @@ import styles from './ComparisonPage.module.css'
 
 type Choice = 'left' | 'equal' | 'right'
 
-function FractionScale({
+function BrassBalanceMechanism({
   leftLabel,
   rightLabel,
   outcome,
+  previewChoice,
   reducedMotion,
 }: {
   leftLabel: string
   rightLabel: string
   outcome: Choice | null
+  previewChoice: Choice | null
   reducedMotion: boolean
 }) {
-  const angle = outcome === 'left' ? -8 : outcome === 'right' ? 8 : 0
+  const angle = outcome === 'left' ? -8.5 : outcome === 'right' ? 8.5 : outcome === 'equal' ? 0 : previewChoice === 'left' ? -2 : previewChoice === 'right' ? 2 : 0
   const balanced = outcome === 'equal'
 
   return (
     <div className={styles.scaleWrap} aria-label="Canlı kesir terazisi">
-      <svg viewBox="0 0 360 116" className={styles.scaleSvg} role="img" aria-label={outcome ? `Terazi sonucu: ${outcome === 'equal' ? 'İki kesir dengede' : outcome === 'left' ? 'Sol kesir daha ağır ve büyük' : 'Sağ kesir daha ağır ve büyük'}` : 'Kesir terazisi seçimini bekliyor'}>
-        <path d="M 155 104 L 180 48 L 205 104 Z" fill="#0d2a5e" />
-        <rect x="132" y="102" width="96" height="8" rx="4" fill="#0d2a5e" />
+      <svg
+        viewBox="0 0 460 132"
+        className={styles.scaleSvg}
+        role="img"
+        aria-label={
+          outcome
+            ? `Terazi sonucu: ${outcome === 'equal' ? 'İki kesir dengede' : outcome === 'left' ? 'Sol kesir daha ağır ve büyük' : 'Sağ kesir daha ağır ve büyük'}`
+            : 'Kesir terazisi seçimini bekliyor'
+        }
+      >
+        <defs>
+          <linearGradient id="brassRod" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#d99414" />
+            <stop offset="50%" stopColor="#fbe07c" />
+            <stop offset="100%" stopColor="#c27e08" />
+          </linearGradient>
+          <linearGradient id="pedestalWood" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#1b3754" />
+            <stop offset="100%" stopColor="#0f2439" />
+          </linearGradient>
+        </defs>
+
+        {/* Base & Fulcrum Tower */}
+        <rect x="168" y="114" width="124" height="12" rx="6" fill="url(#brassRod)" stroke="#0f2439" strokeWidth="2" />
+        <path d="M 206 114 L 230 46 L 254 114 Z" fill="url(#pedestalWood)" stroke="#0f2439" strokeWidth="2" />
+        <circle cx="230" cy="86" r="13" fill="#fffaf0" stroke="#0f2439" strokeWidth="2" />
+        <line x1="230" y1="76" x2="230" y2="86" stroke={balanced ? '#138a63' : '#e85d2a'} strokeWidth="2.5" strokeLinecap="round" />
+
         <motion.g
-          style={{ originX: '180px', originY: '48px' }}
+          style={{ originX: '230px', originY: '48px' }}
           animate={{ rotate: angle }}
-          transition={reducedMotion ? { duration: 0 } : { type: 'spring', stiffness: 180, damping: 14 }}
+          transition={reducedMotion ? { duration: 0 } : { type: 'spring', stiffness: 170, damping: 13 }}
         >
-          <line x1="65" y1="48" x2="295" y2="48" stroke={balanced ? '#20b985' : '#7138ef'} strokeWidth="6" strokeLinecap="round" />
-          <circle cx="180" cy="48" r="8" fill={balanced ? '#20b985' : '#ffc43d'} stroke="#0d2a5e" strokeWidth="2.5" />
-          <line x1="65" y1="48" x2="65" y2="70" stroke="#58708c" strokeWidth="2.5" />
-          <line x1="295" y1="48" x2="295" y2="70" stroke="#58708c" strokeWidth="2.5" />
-          <rect x="28" y="70" width="74" height="28" rx="10" fill={outcome === 'left' ? '#7138ef' : balanced ? '#e3fbf4' : '#f1eaff'} stroke={balanced ? '#20b985' : '#7138ef'} strokeWidth="2" />
-          <text x="65" y="89" textAnchor="middle" fontSize="14" fontWeight="900" fill={outcome === 'left' ? 'white' : '#0d2a5e'}>
+          {/* Main Brass Beam */}
+          <rect x="64" y="44" width="332" height="8" rx="4" fill={balanced ? '#138a63' : 'url(#brassRod)'} stroke="#0f2439" strokeWidth="2" />
+          <circle cx="230" cy="48" r="10" fill={balanced ? '#138a63' : '#f2a918'} stroke="#0f2439" strokeWidth="2.5" />
+
+          {/* Left Hanger */}
+          <line x1="86" y1="52" x2="66" y2="80" stroke="#475b70" strokeWidth="2.2" />
+          <line x1="86" y1="52" x2="106" y2="80" stroke="#475b70" strokeWidth="2.2" />
+          <rect
+            x="44"
+            y="80"
+            width="84"
+            height="30"
+            rx="11"
+            fill={outcome === 'left' ? '#1d5bd6' : balanced ? '#e2f7ef' : '#fffdf8'}
+            stroke={balanced ? '#138a63' : '#0f2439'}
+            strokeWidth="2.2"
+          />
+          <text x="86" y="100" textAnchor="middle" fontSize="15" fontWeight="900" fill={outcome === 'left' ? '#ffffff' : '#0f2439'}>
             {leftLabel}
           </text>
-          <rect x="258" y="70" width="74" height="28" rx="10" fill={outcome === 'right' ? '#7138ef' : balanced ? '#e3fbf4' : '#f1eaff'} stroke={balanced ? '#20b985' : '#7138ef'} strokeWidth="2" />
-          <text x="295" y="89" textAnchor="middle" fontSize="14" fontWeight="900" fill={outcome === 'right' ? 'white' : '#0d2a5e'}>
+
+          {/* Right Hanger */}
+          <line x1="374" y1="52" x2="354" y2="80" stroke="#475b70" strokeWidth="2.2" />
+          <line x1="374" y1="52" x2="394" y2="80" stroke="#475b70" strokeWidth="2.2" />
+          <rect
+            x="332"
+            y="80"
+            width="84"
+            height="30"
+            rx="11"
+            fill={outcome === 'right' ? '#1d5bd6' : balanced ? '#e2f7ef' : '#fffdf8'}
+            stroke={balanced ? '#138a63' : '#0f2439'}
+            strokeWidth="2.2"
+          />
+          <text x="374" y="100" textAnchor="middle" fontSize="15" fontWeight="900" fill={outcome === 'right' ? '#ffffff' : '#0f2439'}>
             {rightLabel}
           </text>
         </motion.g>
       </svg>
+
       <span className={styles.scaleCaption}>
         {outcome === null
-          ? 'Kesir terazisi: Seçimini kontrol ettiğinde büyük kesrin kefesi aşağı iner.'
+          ? 'Pirinç kesir terazisi: Seçimini kontrol ettiğinde büyük kesrin kefesi ağırlığıyla aşağı çöker.'
           : outcome === 'equal'
             ? 'Terazi tam dengede: İki kesir birbirine denk!'
             : outcome === 'left'
@@ -173,14 +226,16 @@ export function ComparisonPage() {
   const leftSelected = choice === 'left'
   const rightSelected = choice === 'right'
   const equalSelected = choice === 'equal'
+  const resolvedOutcome = feedback?.correct ? correctAnswer : null
+  const leftPanY = resolvedOutcome === 'left' ? 14 : resolvedOutcome === 'right' ? -12 : 0
+  const rightPanY = resolvedOutcome === 'right' ? 14 : resolvedOutcome === 'left' ? -12 : 0
 
   return (
     <div className={styles.page}>
       <header className={styles.header}>
         <div>
-          <p className={styles.eyebrow}>Gerçek nesnelerle kesir terazisi</p>
           <h1>Hangisi daha büyük?</h1>
-          <p>Aynı büyüklükteki bütünlere bak. Daha fazla olan nesneyi ya da eşitlik işaretini seç.</p>
+          <p>Aynı büyüklükteki bütünleri pirinç terazide tart. Daha ağır basan kefeyi ya da tam dengeyi seç.</p>
         </div>
         <Link className="button ghost" to="/">
           <ArrowLeft size={18} /> Ana sayfa
@@ -211,118 +266,131 @@ export function ComparisonPage() {
         </div>
       </div>
 
-      <motion.section
-        key={challenge.id}
-        className={styles.challenge}
-        initial={reducedMotion ? false : { y: 18 }}
-        animate={{ y: 0 }}
-        transition={{ duration: reducedMotion ? 0 : 0.28 }}
-        aria-labelledby="comparison-question"
-      >
-        <div className={styles.questionLine}>
-          <span className={styles.questionNumber}>{index + 1}</span>
-          <h2 id="comparison-question">Hangi kesir daha fazla?</h2>
-        </div>
-
-        <FractionScale
-          leftLabel={`${challenge.left.fraction.numerator}/${challenge.left.fraction.denominator}`}
-          rightLabel={`${challenge.right.fraction.numerator}/${challenge.right.fraction.denominator}`}
-          outcome={feedback?.correct ? correctAnswer : null}
-          reducedMotion={reducedMotion}
-        />
-
-        <div className={styles.arena}>
-          <button
-            className={`${styles.objectChoice} ${leftSelected ? styles.selected : ''}`}
-            aria-pressed={leftSelected}
-            onClick={() => choose('left')}
-            disabled={feedback?.correct}
-          >
-            <span className={styles.sideLabel}>Sol nesne</span>
-            <FoodFractionModel
-              food={challenge.left.food}
-              denominator={challenge.left.fraction.denominator}
-              selected={Array.from({ length: challenge.left.fraction.numerator }, (_, item) => item)}
-              compact
-            />
-            <span className={styles.objectName}>{challenge.left.name}</span>
-            <FractionLabel value={challenge.left.fraction} size="large" />
-            <span className={styles.selectText}>
-              {leftSelected ? (
-                <>
-                  <CheckCircle2 size={17} /> Seçtin
-                </>
-              ) : (
-                'Bunu seç'
-              )}
-            </span>
-          </button>
-
-          <button
-            className={`${styles.equalChoice} ${equalSelected ? styles.selectedEqual : ''}`}
-            aria-pressed={equalSelected}
-            onClick={() => choose('equal')}
-            disabled={feedback?.correct}
-          >
-            <Equal size={30} aria-hidden="true" />
-            <span>Eşit</span>
-          </button>
-
-          <button
-            className={`${styles.objectChoice} ${rightSelected ? styles.selected : ''}`}
-            aria-pressed={rightSelected}
-            onClick={() => choose('right')}
-            disabled={feedback?.correct}
-          >
-            <span className={styles.sideLabel}>Sağ nesne</span>
-            <FoodFractionModel
-              food={challenge.right.food}
-              denominator={challenge.right.fraction.denominator}
-              selected={Array.from({ length: challenge.right.fraction.numerator }, (_, item) => item)}
-              compact
-            />
-            <span className={styles.objectName}>{challenge.right.name}</span>
-            <FractionLabel value={challenge.right.fraction} size="large" />
-            <span className={styles.selectText}>
-              {rightSelected ? (
-                <>
-                  <CheckCircle2 size={17} /> Seçtin
-                </>
-              ) : (
-                'Bunu seç'
-              )}
-            </span>
-          </button>
-        </div>
-
-        {feedback && (
-          <div className={`${styles.feedback} ${feedback.correct ? styles.correct : styles.tryAgain}`} role="status" aria-live="polite">
-            <strong>{feedback.correct ? 'Doğru karşılaştırdın.' : 'Bir kez daha bakalım.'}</strong>
-            <span>{feedback.text}</span>
+      <div className={styles.challengeBezel}>
+        <motion.section
+          key={challenge.id}
+          className={styles.challenge}
+          initial={reducedMotion ? false : { y: 14, opacity: 0.92 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: reducedMotion ? 0 : 0.25 }}
+          aria-labelledby="comparison-question"
+        >
+          <div className={styles.questionLine}>
+            <span className={styles.questionNumber}>{index + 1}</span>
+            <h2 id="comparison-question">Hangi kesir daha fazla?</h2>
           </div>
-        )}
 
-        <div className={styles.actions}>
-          {!feedback?.correct ? (
-            <button className="button primary" disabled={!choice} onClick={check}>
-              Seçimimi kontrol et
+          <BrassBalanceMechanism
+            leftLabel={`${challenge.left.fraction.numerator}/${challenge.left.fraction.denominator}`}
+            rightLabel={`${challenge.right.fraction.numerator}/${challenge.right.fraction.denominator}`}
+            outcome={resolvedOutcome}
+            previewChoice={choice}
+            reducedMotion={reducedMotion}
+          />
+
+          <div className={styles.arena}>
+            <motion.div
+              animate={{ y: leftPanY }}
+              transition={reducedMotion ? { duration: 0 } : { type: 'spring', stiffness: 170, damping: 14 }}
+            >
+              <button
+                className={`${styles.objectChoice} ${leftSelected ? styles.selected : ''} ${resolvedOutcome === 'equal' ? styles.balancedPan : ''}`}
+                aria-pressed={leftSelected}
+                onClick={() => choose('left')}
+                disabled={feedback?.correct}
+              >
+                <span className={styles.sideLabel}>Sol nesne</span>
+                <FoodFractionModel
+                  food={challenge.left.food}
+                  denominator={challenge.left.fraction.denominator}
+                  selected={Array.from({ length: challenge.left.fraction.numerator }, (_, item) => item)}
+                  compact
+                />
+                <span className={styles.objectName}>{challenge.left.name}</span>
+                <FractionLabel value={challenge.left.fraction} size="large" />
+                <span className={styles.selectText}>
+                  {leftSelected ? (
+                    <>
+                      <CheckCircle2 size={17} /> Seçtin
+                    </>
+                  ) : (
+                    'Bunu seç'
+                  )}
+                </span>
+              </button>
+            </motion.div>
+
+            <button
+              className={`${styles.equalChoice} ${equalSelected ? styles.selectedEqual : ''}`}
+              aria-pressed={equalSelected}
+              onClick={() => choose('equal')}
+              disabled={feedback?.correct}
+            >
+              <Equal size={30} aria-hidden="true" />
+              <span>Eşit</span>
             </button>
-          ) : (
-            <button className="button primary" onClick={next}>
-              {index === challenges.length - 1 ? 'Sonucumu gör' : 'Sıradaki karşılaştırma'} <ArrowRight size={18} />
-            </button>
+
+            <motion.div
+              animate={{ y: rightPanY }}
+              transition={reducedMotion ? { duration: 0 } : { type: 'spring', stiffness: 170, damping: 14 }}
+            >
+              <button
+                className={`${styles.objectChoice} ${styles.objectChoiceRight} ${rightSelected ? styles.selected : ''} ${resolvedOutcome === 'equal' ? styles.balancedPan : ''}`}
+                aria-pressed={rightSelected}
+                onClick={() => choose('right')}
+                disabled={feedback?.correct}
+              >
+                <span className={styles.sideLabel}>Sağ nesne</span>
+                <FoodFractionModel
+                  food={challenge.right.food}
+                  denominator={challenge.right.fraction.denominator}
+                  selected={Array.from({ length: challenge.right.fraction.numerator }, (_, item) => item)}
+                  compact
+                />
+                <span className={styles.objectName}>{challenge.right.name}</span>
+                <FractionLabel value={challenge.right.fraction} size="large" />
+                <span className={styles.selectText}>
+                  {rightSelected ? (
+                    <>
+                      <CheckCircle2 size={17} /> Seçtin
+                    </>
+                  ) : (
+                    'Bunu seç'
+                  )}
+                </span>
+              </button>
+            </motion.div>
+          </div>
+
+          {feedback && (
+            <div className={`${styles.feedback} ${feedback.correct ? styles.correct : styles.tryAgain}`} role="status" aria-live="polite">
+              <strong>{feedback.correct ? 'Doğru karşılaştırdın.' : 'Bir kez daha bakalım.'}</strong>
+              <span>{feedback.text}</span>
+            </div>
           )}
-        </div>
-      </motion.section>
+
+          <div className={styles.actions}>
+            {!feedback?.correct ? (
+              <button className="button primary" disabled={!choice} onClick={check}>
+                Seçimimi kontrol et
+              </button>
+            ) : (
+              <button className="button primary" onClick={next}>
+                {index === challenges.length - 1 ? 'Sonucumu gör' : 'Sıradaki karşılaştırma'} <ArrowRight size={18} />
+              </button>
+            )}
+          </div>
+        </motion.section>
+      </div>
 
       <aside className={styles.tip}>
         <Sparkles size={20} aria-hidden="true" />
         <div>
-          <strong>Karşılaştırma ipucu</strong>
+          <strong>Terazi ipucu</strong>
           <span>
             {challenge.level === 'same-denominator'
-              ? 'Paydalar aynıysa daha çok seçili parçası olan kesir daha büyüktür.'
-              : 'Paydalar farklıysa nesnelerin kapladığı miktarı veya denk kesirlerini karşılaştır.'}
+              ? 'Paydalar aynıysa daha çok seçili parçası olan kefe daha ağırdır.'
+              : 'Paydalar farklıysa kaplanan alanı veya genişletilmiş denk kesirlerini düşün.'}
           </span>
         </div>
       </aside>

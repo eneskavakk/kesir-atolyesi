@@ -28,10 +28,10 @@
 .dragActivity { width: 100%; display: grid; gap: 1rem; }
 .dragInstructions { display: flex; align-items: center; gap: .55rem; padding: .7rem .9rem; border-radius: 12px; background: var(--sun-soft); color: var(--navy); font-weight: 800; font-size: .9rem; }
 .dragLayout { display: grid; grid-template-columns: minmax(13rem, .8fr) minmax(17rem, 1.2fr); gap: 1rem; align-items: stretch; }
-.pantry, .dropZone { min-width: 0; border-radius: 18px; padding: 1rem; }
-.pantry { background: #fff8ee; border: 1.5px solid #f0dbc2; }
-.dropZone { display: grid; place-items: center; align-content: start; background: #f8f5ff; border: 2px dashed #c6aff9; transition: background .2s ease, border-color .2s ease, transform .2s ease; }
-.dropZoneOver { background: var(--purple-soft); border-color: var(--purple); transform: scale(1.012); }
+.pantry, .dropZone { min-width: 0; border-radius: 22px; padding: 1.05rem; }
+.pantry { background: #f8f3e8; border: 2px solid #dfcfb5; box-shadow: inset 0 1px 0 rgba(255,255,255,.8); }
+.dropZone { display: grid; place-items: center; align-content: start; background: #f2f6ff; border: 2.5px dashed #8bb0f4; transition: background .2s ease, border-color .2s ease, transform .2s ease; }
+.dropZoneOver { background: var(--cobalt-soft); border-color: var(--cobalt); transform: scale(1.015); }
 .miniLabel { justify-self: start; color: var(--navy); font-weight: 900; font-size: .83rem; }
 .pieceGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin-top: .75rem; }
 .dragPiece { min-width: 0; min-height: 92px; padding: .45rem; display: grid; place-items: center; gap: .15rem; border: 1.5px solid #ead5bc; border-radius: 14px; background: white; color: var(--navy); font-weight: 900; font-size: .75rem; cursor: grab; box-shadow: 0 6px 14px rgba(93, 57, 34, .07); transition: transform .18s ease, box-shadow .18s ease; }

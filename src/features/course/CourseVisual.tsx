@@ -24,6 +24,17 @@ function hopArcPath(x1: number, x2: number, y: number, height: number) {
   return `M ${x1} ${y} Q ${mid} ${y - height} ${x2} ${y}`
 }
 
+function CheckBadge({ x, y, small = false }: { x: number; y: number; small?: boolean }) {
+  const r = small ? 7.5 : 10.5
+  const s = small ? 0.72 : 1
+  return (
+    <g transform={`translate(${x}, ${y})`} pointerEvents="none">
+      <circle r={r} fill="rgba(255,255,255,0.94)" stroke="#0f2439" strokeWidth="1.3" />
+      <path d={`M ${-4 * s} ${0.5 * s} L ${-1.2 * s} ${3.4 * s} L ${4.5 * s} ${-3.2 * s}`} fill="none" stroke="#0f2439" strokeWidth={2.2 * s} strokeLinecap="round" strokeLinejoin="round" />
+    </g>
+  )
+}
+
 export function CourseVisual({
   denominator: d,
   visual,
@@ -65,17 +76,13 @@ export function CourseVisual({
                 ? `Karşılaştırma şeritleri: ${compareList.map((item) => `${item.numerator}/${item.denominator}`).join(', ')}.`
                 : `Toplam ${d} eş parça; seçilen ${n} parça; kesir ${n}/${d}.`
 
-  const fill = (i: number) => (selected.includes(i) ? '#7138ef' : '#eee8fa')
+  const fillUrl = (i: number) => (selected.includes(i) ? 'url(#tileCobalt)' : 'url(#tileWoodEmpty)')
   const interactive = Boolean(onToggle)
 
   const renderSelectableGroup = (i: number, children: React.ReactNode) => {
     if (!interactive) return children
     return (
-      <g
-        key={i}
-        className={styles.svgInteractive}
-        onClick={() => onToggle?.(i)}
-      >
+      <g key={i} className={styles.svgInteractive} onClick={() => onToggle?.(i)}>
         {children}
       </g>
     )
@@ -92,10 +99,11 @@ export function CourseVisual({
     const start = secondaryNumerator ?? 0
     const isMinus = operator === '-'
     const secondCount = isMinus ? Math.max(0, start - n) : Math.max(0, n - start)
-    const pieceWidth = 300 / d
+    const pieceWidth = 292 / d
     return (
       <g>
-        <text x="160" y="34" textAnchor="middle" fontSize="18" fontWeight="800" fill="#0d2a5e">
+        <rect x="8" y="54" width="304" height="118" rx="16" fill="url(#trayRecess)" stroke="#c7bca6" strokeWidth="2" />
+        <text x="160" y="34" textAnchor="middle" fontSize="18" fontWeight="900" fill="#0f2439">
           {isMinus
             ? `${start}/${d} − ${secondCount}/${d} = ${n}/${d}`
             : `${start}/${d} + ${secondCount}/${d} = ${n}/${d}`}
@@ -104,39 +112,51 @@ export function CourseVisual({
           const isFirst = isMinus ? i < n : i < Math.min(start, n)
           const isSecondAdd = !isMinus && i >= start && i < n
           const isRemoved = isMinus && i >= n && i < start
-          const activeFill = isFirst ? '#7138ef' : isSecondAdd ? '#169c73' : isRemoved ? '#ffe2e7' : '#eee8fa'
-          const stroke = isRemoved ? '#d93c55' : '#352554'
+          const activeFill = isFirst
+            ? 'url(#tileCobalt)'
+            : isSecondAdd
+              ? 'url(#tileEmerald)'
+              : isRemoved
+                ? '#ffe5e9'
+                : 'url(#tileWoodEmpty)'
+          const stroke = isRemoved ? '#d0384d' : '#0f2439'
+          const x = 14 + i * pieceWidth
           return (
             <g key={i} className={interactive ? styles.svgInteractive : undefined} onClick={interactive ? () => onToggle?.(i) : undefined}>
               <rect
-                x={10 + i * pieceWidth}
-                y="62"
-                width={pieceWidth}
+                x={x + 1}
+                y="60"
+                width={Math.max(4, pieceWidth - 2)}
                 height="104"
+                rx="8"
                 fill={activeFill}
-                opacity={isSecondAdd || isRemoved || isFirst ? 0.35 + 0.65 * reveal : 1}
+                opacity={isSecondAdd || isRemoved || isFirst ? 0.38 + 0.62 * reveal : 1}
                 stroke={stroke}
-                strokeWidth={isRemoved ? '2' : '1.5'}
+                strokeWidth={isRemoved ? '2' : '1.6'}
                 strokeDasharray={isRemoved ? '5 3' : undefined}
               />
-              {(isFirst || isSecondAdd) && (
-                <text x={10 + (i + 0.5) * pieceWidth} y="120" textAnchor="middle" fill="white" fontSize={d > 8 ? 14 : 20} fontWeight="800">
-                  {isSecondAdd ? '+' : '✓'}
+              {(isFirst || isSecondAdd) && pieceWidth > 16 && (
+                <rect x={x + 4} y="64" width={Math.max(2, pieceWidth - 8)} height="8" rx="4" fill="rgba(255,255,255,0.28)" />
+              )}
+              {isFirst && <CheckBadge x={x + pieceWidth / 2} y={114} small={d > 7} />}
+              {isSecondAdd && (
+                <text x={x + pieceWidth / 2} y="120" textAnchor="middle" fill="white" fontSize={d > 8 ? 15 : 21} fontWeight="900">
+                  +
                 </text>
               )}
               {isRemoved && (
-                <text x={10 + (i + 0.5) * pieceWidth} y="120" textAnchor="middle" fill="#b8253d" fontSize={d > 8 ? 15 : 21} fontWeight="900">
+                <text x={x + pieceWidth / 2} y="120" textAnchor="middle" fill="#b8253d" fontSize={d > 8 ? 16 : 22} fontWeight="900">
                   −
                 </text>
               )}
             </g>
           )
         })}
-        <g transform="translate(10, 186)" fontSize="12" fontWeight="800" fill="#4f6079">
-          <rect x="0" y="-10" width="12" height="12" rx="3" fill="#7138ef" />
+        <g transform="translate(14, 194)" fontSize="12" fontWeight="800" fill="#475b70">
+          <rect x="0" y="-10" width="12" height="12" rx="3" fill="#1d5bd6" />
           <text x="17" y="0">{isMinus ? 'Kalan parça' : 'İlk kesir'}</text>
-          <rect x="115" y="-10" width="12" height="12" rx="3" fill={isMinus ? '#ffe2e7' : '#169c73'} stroke={isMinus ? '#d93c55' : 'none'} />
-          <text x="132" y="0">{isMinus ? 'Çıkarılan parça' : 'Eklenen parça'}</text>
+          <rect x="118" y="-10" width="12" height="12" rx="3" fill={isMinus ? '#ffe5e9' : '#138a63'} stroke={isMinus ? '#d0384d' : 'none'} />
+          <text x="135" y="0">{isMinus ? 'Çıkarılan parça' : 'Eklenen parça'}</text>
         </g>
       </g>
     )
@@ -150,56 +170,61 @@ export function CourseVisual({
     const refRatio = refN / refD
     const targetRatio = n / d
     const isEqual = Math.abs(refRatio - targetRatio) < 1e-9
+    const guideX = 20 + 280 * Math.min(1, refRatio)
     return (
       <g>
-        <text x="20" y="26" fontSize="13" fontWeight="800" fill="#54406e">
+        <text x="20" y="24" fontSize="13" fontWeight="900" fill="#0f2439">
           Referans: {refN}/{refD}
         </text>
+        <rect x="16" y="30" width="288" height="54" rx="11" fill="url(#trayRecess)" stroke="#c7bca6" strokeWidth="1.5" />
         {Array.from({ length: refD }, (_, i) => (
           <rect
             key={`ref-${i}`}
-            x={20 + i * refWidth}
+            x={20 + i * refWidth + 1}
             y="34"
-            width={refWidth}
-            height="48"
-            fill={i < refN ? '#20b985' : '#e8f7f2'}
-            stroke="#144b3c"
+            width={Math.max(4, refWidth - 2)}
+            height="46"
+            rx="7"
+            fill={i < refN ? 'url(#tileEmerald)' : 'url(#tileWoodEmpty)'}
+            stroke="#0f2439"
             strokeWidth="1.5"
           />
         ))}
 
         <line
-          x1={20 + 280 * Math.min(1, refRatio)}
-          y1="82"
-          x2={20 + 280 * Math.min(1, refRatio)}
-          y2="118"
-          stroke={isEqual ? '#20b985' : '#ff7887'}
-          strokeWidth="2.5"
+          x1={guideX}
+          y1="84"
+          x2={guideX}
+          y2="116"
+          stroke={isEqual ? '#138a63' : '#e85d2a'}
+          strokeWidth="3"
           strokeDasharray="4 3"
           opacity={reveal}
         />
+        <circle cx={guideX} cy="100" r="5" fill={isEqual ? '#138a63' : '#e85d2a'} opacity={reveal} />
 
-        {Array.from({ length: d }, (_, i) => (
-          <g key={`target-${i}`} className={interactive ? styles.svgInteractive : undefined} onClick={interactive ? () => onToggle?.(i) : undefined}>
-            <rect
-              x={20 + i * targetWidth}
-              y="118"
-              width={targetWidth}
-              height="52"
-              fill={fill(i)}
-              opacity={selected.includes(i) ? 0.35 + 0.65 * reveal : 1}
-              stroke="#352554"
-              strokeWidth="1.5"
-            />
-            {selected.includes(i) && (
-              <text x={20 + (i + 0.5) * targetWidth} y="150" textAnchor="middle" fill="white" fontSize={d > 8 ? 13 : 18}>
-                ✓
-              </text>
-            )}
-          </g>
-        ))}
+        <rect x="16" y="114" width="288" height="58" rx="11" fill="url(#trayRecess)" stroke="#c7bca6" strokeWidth="1.5" />
+        {Array.from({ length: d }, (_, i) => {
+          const x = 20 + i * targetWidth
+          return (
+            <g key={`target-${i}`} className={interactive ? styles.svgInteractive : undefined} onClick={interactive ? () => onToggle?.(i) : undefined}>
+              <rect
+                x={x + 1}
+                y="118"
+                width={Math.max(4, targetWidth - 2)}
+                height="50"
+                rx="7"
+                fill={fillUrl(i)}
+                opacity={selected.includes(i) ? 0.38 + 0.62 * reveal : 1}
+                stroke="#0f2439"
+                strokeWidth="1.5"
+              />
+              {selected.includes(i) && <CheckBadge x={x + targetWidth / 2} y={143} small={d > 6} />}
+            </g>
+          )
+        })}
 
-        <text x="20" y="194" fontSize="13" fontWeight="800" fill="#0d2a5e">
+        <text x="20" y="194" fontSize="13" fontWeight="900" fill={isEqual ? '#0e6f4f' : '#0f2439'}>
           Modelin: {n}/{d} {isEqual ? '(= Aynı büyüklük!)' : ''}
         </text>
       </g>
@@ -207,10 +232,10 @@ export function CourseVisual({
   }
 
   const renderMultiWhole = () => {
-    const gap = 14
+    const gap = 12
     const boxWidth = (300 - gap * (totalWholes - 1)) / totalWholes
-    const radius = Math.min(48, boxWidth * 0.43)
-    const cy = 96
+    const radius = Math.min(46, boxWidth * 0.42)
+    const cy = 94
     return (
       <g>
         {Array.from({ length: totalWholes }, (_, wholeIdx) => {
@@ -223,48 +248,48 @@ export function CourseVisual({
             <g key={wholeIdx}>
               <rect
                 x={cx - boxWidth / 2}
-                y="24"
+                y="20"
                 width={boxWidth}
-                height="156"
-                rx="14"
-                fill={isFull ? '#effcf7' : '#faf8ff'}
-                stroke={isFull ? '#20b985' : '#dfd6ee'}
-                strokeWidth="2"
+                height="162"
+                rx="18"
+                fill={isFull ? '#e6faf2' : 'url(#trayRecess)'}
+                stroke={isFull ? '#138a63' : '#cfc4ae'}
+                strokeWidth="2.2"
               />
+              <circle cx={cx} cy={cy} r={radius + 5} fill="#e5dcc8" stroke="#c8bda5" strokeWidth="1.5" />
               {Array.from({ length: d }, (_, pieceIdx) => {
                 const globalIndex = wholeIdx * d + pieceIdx
                 const active = selected.includes(globalIndex)
                 const midAngle = ((pieceIdx + 0.5) * Math.PI * 2) / d - Math.PI / 2
+                const popOffset = active && d > 1 ? 2.8 * reveal : 0
+                const dx = Math.cos(midAngle) * popOffset
+                const dy = Math.sin(midAngle) * popOffset
                 return renderSelectableGroup(
                   globalIndex,
-                  <g key={globalIndex}>
+                  <g key={globalIndex} transform={`translate(${dx}, ${dy})`}>
                     {d === 1 ? (
-                      <circle cx={cx} cy={cy} r={radius} fill={fill(globalIndex)} stroke="#352554" strokeWidth="2" />
+                      <circle cx={cx} cy={cy} r={radius} fill={fillUrl(globalIndex)} stroke="#0f2439" strokeWidth="2" />
                     ) : (
                       <path
                         d={sector(cx, cy, radius, pieceIdx, d)}
-                        fill={fill(globalIndex)}
-                        opacity={active ? 0.35 + 0.65 * reveal : 1}
-                        stroke="#352554"
+                        fill={isFull && active ? 'url(#tileEmerald)' : fillUrl(globalIndex)}
+                        opacity={active ? 0.38 + 0.62 * reveal : 1}
+                        stroke="#0f2439"
                         strokeWidth="1.8"
                       />
                     )}
                     {active && d <= 8 && (
-                      <text
-                        x={cx + radius * 0.56 * Math.cos(midAngle)}
-                        y={cy + 5 + radius * 0.56 * Math.sin(midAngle)}
-                        textAnchor="middle"
-                        fill="white"
-                        fontSize={radius < 36 ? 12 : 16}
-                        fontWeight="800"
-                      >
-                        ✓
-                      </text>
+                      <CheckBadge
+                        x={cx + radius * 0.54 * Math.cos(midAngle)}
+                        y={cy + radius * 0.54 * Math.sin(midAngle)}
+                        small
+                      />
                     )}
                   </g>,
                 )
               })}
-              <text x={cx} y="169" textAnchor="middle" fontSize="13" fontWeight="800" fill={isFull ? '#126e4e' : '#0d2a5e'}>
+              <rect x={cx - 32} y="154" width="64" height="22" rx="11" fill={isFull ? '#138a63' : '#ffffff'} stroke={isFull ? '#0b5c41' : '#cfc4ae'} strokeWidth="1.4" />
+              <text x={cx} y="169" textAnchor="middle" fontSize="12" fontWeight="900" fill={isFull ? '#ffffff' : '#0f2439'}>
                 {isFull ? '1 Tam' : `${selectedInWhole}/${d}`}
               </text>
             </g>
@@ -278,31 +303,33 @@ export function CourseVisual({
     const list = compareList ?? [{ numerator: n, denominator: d }]
     const barHeight = list.length >= 3 ? 42 : 54
     const rowGap = list.length >= 3 ? 66 : 82
-    const palette = ['#7138ef', '#20b985', '#f59e0b']
+    const palette = ['url(#tileCobalt)', 'url(#tileEmerald)', 'url(#tileAmber)']
     return (
       <g>
         {list.map((item, rowIdx) => {
           const y = 26 + rowIdx * rowGap
-          const cellW = 240 / item.denominator
+          const cellW = 236 / item.denominator
           const activeColor = palette[rowIdx % palette.length]
           return (
             <g key={`${item.numerator}/${item.denominator}-${rowIdx}`}>
-              <text x="12" y={y + barHeight * 0.62} fontSize="16" fontWeight="900" fill="#0d2a5e">
+              <text x="12" y={y + barHeight * 0.62} fontSize="16" fontWeight="900" fill="#0f2439">
                 {item.numerator}/{item.denominator}
               </text>
+              <rect x="66" y={y - 3} width="242" height={barHeight + 6} rx="10" fill="url(#trayRecess)" stroke="#cfc4ae" strokeWidth="1.4" />
               {Array.from({ length: item.denominator }, (_, colIdx) => {
                 const isSelected = colIdx < item.numerator
                 return (
                   <rect
                     key={colIdx}
-                    x={68 + colIdx * cellW}
+                    x={69 + colIdx * cellW + 0.8}
                     y={y}
-                    width={cellW}
+                    width={Math.max(3, cellW - 1.6)}
                     height={barHeight}
-                    fill={isSelected ? activeColor : '#f2eef9'}
-                    opacity={isSelected ? 0.35 + 0.65 * reveal : 1}
-                    stroke="#352554"
-                    strokeWidth="1.4"
+                    rx="5"
+                    fill={isSelected ? activeColor : 'url(#tileWoodEmpty)'}
+                    opacity={isSelected ? 0.38 + 0.62 * reveal : 1}
+                    stroke="#0f2439"
+                    strokeWidth="1.3"
                   />
                 )
               })}
@@ -315,27 +342,28 @@ export function CourseVisual({
 
   const renderLine = () => {
     const totalTicks = totalWholes * d
-    const lineStart = 20
-    const lineWidth = 280
+    const lineStart = 22
+    const lineWidth = 276
     const clampedN = Math.min(n, totalTicks)
     const stepW = lineWidth / totalTicks
     const targetX = lineStart + stepW * clampedN * reveal
     const hopCount = Math.floor(clampedN * reveal)
     return (
       <g>
-        <line x1={lineStart} y1="124" x2={lineStart + lineWidth} y2="124" stroke="#352554" strokeWidth="3" />
-        <line x1={lineStart} y1="124" x2={targetX} y2="124" stroke="#7138ef" strokeWidth="9" strokeLinecap="round" />
+        <rect x="10" y="114" width="300" height="22" rx="11" fill="#e9e0ce" stroke="#c8bda5" strokeWidth="1.8" />
+        <line x1={lineStart} y1="125" x2={lineStart + lineWidth} y2="125" stroke="#0f2439" strokeWidth="3" />
+        <line x1={lineStart} y1="125" x2={targetX} y2="125" stroke="#e85d2a" strokeWidth="8" strokeLinecap="round" />
         {Array.from({ length: hopCount }, (_, stepIdx) => {
           const x1 = lineStart + stepIdx * stepW
           const x2 = x1 + stepW
           return (
             <path
               key={`hop-${stepIdx}`}
-              d={hopArcPath(x1, x2, 114, Math.min(28, Math.max(12, stepW * 0.45)))}
+              d={hopArcPath(x1, x2, 113, Math.min(30, Math.max(13, stepW * 0.48)))}
               fill="none"
-              stroke="#20b985"
-              strokeWidth="2.5"
-              strokeDasharray="4 2"
+              stroke="#1d5bd6"
+              strokeWidth="2.8"
+              strokeDasharray="5 3"
             />
           )
         })}
@@ -346,15 +374,15 @@ export function CourseVisual({
           const showLabel = totalTicks <= 12 || isWhole || i === clampedN
           return (
             <g key={i} className={interactive ? styles.svgInteractive : undefined} onClick={interactive ? () => onToggle?.(i) : undefined}>
-              <line x1={x} y1={isWhole ? '108' : '114'} x2={x} y2={isWhole ? '140' : '134'} stroke="#352554" strokeWidth={isWhole ? '3' : '1.8'} />
+              <line x1={x} y1={isWhole ? '106' : '114'} x2={x} y2={isWhole ? '142' : '136'} stroke="#0f2439" strokeWidth={isWhole ? '3' : '1.8'} />
               {showLabel && (
                 <text
                   x={x}
-                  y={isWhole ? '164' : '158'}
+                  y={isWhole ? '168' : '160'}
                   textAnchor="middle"
-                  fontSize={isWhole ? '16' : '13'}
-                  fontWeight={isWhole ? '900' : '700'}
-                  fill={isWhole ? '#0d2a5e' : '#53647c'}
+                  fontSize={isWhole ? '16' : '12.5'}
+                  fontWeight={isWhole ? '900' : '800'}
+                  fill={isWhole ? '#0f2439' : '#475b70'}
                 >
                   {isWhole ? String(wholeVal) : `${i}/${d}`}
                 </text>
@@ -362,8 +390,9 @@ export function CourseVisual({
             </g>
           )
         })}
-        <circle cx={targetX} cy="124" r="8" fill="#7138ef" stroke="white" strokeWidth="2.5" />
-        <text x="160" y="54" textAnchor="middle" fontSize="18" fontWeight="800" fill="#102b5c">
+        <circle cx={targetX} cy="125" r="9.5" fill="#e85d2a" stroke="white" strokeWidth="3" />
+        <rect x="66" y="28" width="188" height="32" rx="16" fill="#fffcf5" stroke="#d5cbb7" strokeWidth="1.5" />
+        <text x="160" y="49" textAnchor="middle" fontSize="15" fontWeight="900" fill="#0f2439">
           {totalWholes === 1 ? `${d} eş aralık · ${n} adım` : `0–${totalWholes} arası · ${n}/${d} noktası`}
         </text>
       </g>
@@ -374,64 +403,76 @@ export function CourseVisual({
     if (visual === 'decimal-percent' && d === 10) {
       return (
         <g>
+          <rect x="8" y="39" width="304" height="122" rx="14" fill="url(#trayRecess)" stroke="#c7bca6" strokeWidth="2" />
           {Array.from({ length: 10 }, (_, i) =>
             renderSelectableGroup(
               i,
               <g key={i}>
                 <rect
-                  x={10 + i * 30}
+                  x={14 + i * 29.2 + 1}
                   y="45"
-                  width="30"
+                  width="27.2"
                   height="110"
-                  fill={fill(i)}
-                  opacity={selected.includes(i) ? 0.35 + 0.65 * reveal : 1}
-                  stroke="#352554"
+                  rx="6"
+                  fill={fillUrl(i)}
+                  opacity={selected.includes(i) ? 0.38 + 0.62 * reveal : 1}
+                  stroke="#0f2439"
                   strokeWidth="1.5"
                 />
-                {selected.includes(i) && (
-                  <text x={10 + (i + 0.5) * 30} y="106" textAnchor="middle" fill="white" fontSize="16" fontWeight="800">
-                    ✓
-                  </text>
-                )}
+                {selected.includes(i) && <CheckBadge x={14 + (i + 0.5) * 29.2} y={100} small />}
               </g>,
             ),
           )}
-          <text x="160" y="185" textAnchor="middle" fontSize="16" fontWeight="900" fill="#0d2a5e">
+          <text x="160" y="190" textAnchor="middle" fontSize="16" fontWeight="900" fill="#0f2439">
             {n}/10 = {formatDecimalTr(n, 10)} = {formatPercentTr(n, 10)}
           </text>
         </g>
       )
     }
-    return Array.from({ length: d }, (_, i) => {
-      const columns = d === 100 ? 10 : 5
-      const cell = d === 100 ? 29 : 56
-      return renderSelectableGroup(
-        i,
-        <g key={i}>
-          <rect
-            x={15 + (i % columns) * cell}
-            y={(d === 100 ? 15 : 50) + Math.floor(i / columns) * cell}
-            width={cell}
-            height={cell}
-            fill={fill(i)}
-            opacity={selected.includes(i) ? 0.35 + 0.65 * reveal : 1}
-            stroke="#352554"
-            strokeWidth="1"
-          />
-          {selected.includes(i) && (
-            <text
-              x={15 + ((i % columns) + 0.5) * cell}
-              y={(d === 100 ? 15 : 50) + (Math.floor(i / columns) + 0.66) * cell}
-              fill="white"
-              textAnchor="middle"
-              fontSize={d === 100 ? 17 : 24}
-            >
-              ✓
-            </text>
-          )}
-        </g>,
-      )
-    })
+    const columns = d === 100 ? 10 : 5
+    const cell = d === 100 ? 28.6 : 55
+    const startX = d === 100 ? 17 : 22
+    const startY = d === 100 ? 17 : 48
+    return (
+      <g>
+        <rect
+          x={startX - 6}
+          y={startY - 6}
+          width={columns * cell + 12}
+          height={Math.ceil(d / columns) * cell + 12}
+          rx="14"
+          fill="url(#trayRecess)"
+          stroke="#c7bca6"
+          strokeWidth="2"
+        />
+        {Array.from({ length: d }, (_, i) => {
+          const x = startX + (i % columns) * cell
+          const y = startY + Math.floor(i / columns) * cell
+          return renderSelectableGroup(
+            i,
+            <g key={i}>
+              <rect
+                x={x + 0.8}
+                y={y + 0.8}
+                width={cell - 1.6}
+                height={cell - 1.6}
+                rx={d === 100 ? 4 : 8}
+                fill={fillUrl(i)}
+                opacity={selected.includes(i) ? 0.38 + 0.62 * reveal : 1}
+                stroke="#0f2439"
+                strokeWidth={d === 100 ? '1' : '1.5'}
+              />
+              {selected.includes(i) &&
+                (d === 100 ? (
+                  <circle cx={x + cell / 2} cy={y + cell / 2} r="4.2" fill="rgba(255,255,255,0.9)" />
+                ) : (
+                  <CheckBadge x={x + cell / 2} y={y + cell / 2} />
+                ))}
+            </g>,
+          )
+        })}
+      </g>
+    )
   }
 
   const handleSelectRow10 = () => {
@@ -448,71 +489,103 @@ export function CourseVisual({
   return (
     <div className={styles.visual}>
       <svg viewBox={viewBox} role="img" aria-label={summary} className={styles.model}>
+        <defs>
+          <linearGradient id="trayRecess" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#e8e0cf" />
+            <stop offset="100%" stopColor="#f5f1e6" />
+          </linearGradient>
+          <linearGradient id="tileWoodEmpty" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#fffdf9" />
+            <stop offset="100%" stopColor="#ede6d6" />
+          </linearGradient>
+          <linearGradient id="tileCobalt" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#3575f6" />
+            <stop offset="100%" stopColor="#1649b2" />
+          </linearGradient>
+          <linearGradient id="tileEmerald" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#20b483" />
+            <stop offset="100%" stopColor="#0e7452" />
+          </linearGradient>
+          <linearGradient id="tileAmber" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#f9be3b" />
+            <stop offset="100%" stopColor="#d98c07" />
+          </linearGradient>
+        </defs>
+
         {visual === 'bar' && (
           <g>
-            {Array.from({ length: d }, (_, i) =>
-              renderSelectableGroup(
+            <rect x="6" y="42" width="308" height="136" rx="18" fill="url(#trayRecess)" stroke="#c7bca6" strokeWidth="2.2" />
+            {Array.from({ length: d }, (_, i) => {
+              const pieceW = 296 / d
+              const x = 12 + i * pieceW
+              const active = selected.includes(i)
+              return renderSelectableGroup(
                 i,
-                <g key={i}>
+                <g key={i} transform={active ? `translate(0, ${-3 * reveal})` : undefined}>
                   <rect
-                    x={10 + (i * 300) / d}
+                    x={x + 1.5}
                     y="50"
-                    width={300 / d}
+                    width={Math.max(4, pieceW - 3)}
                     height="120"
-                    fill={fill(i)}
-                    opacity={selected.includes(i) ? 0.35 + 0.65 * reveal : 1}
-                    stroke="#352554"
-                    strokeWidth="1.5"
+                    rx="10"
+                    fill={fillUrl(i)}
+                    opacity={active ? 0.38 + 0.62 * reveal : 1}
+                    stroke="#0f2439"
+                    strokeWidth="1.8"
                   />
-                  {selected.includes(i) && (
-                    <text x={10 + ((i + 0.5) * 300) / d} y="116" textAnchor="middle" fill="white" fontSize={d > 8 ? 15 : 21}>
-                      ✓
-                    </text>
+                  {active && pieceW > 18 && (
+                    <rect x={x + 5} y="55" width={Math.max(2, pieceW - 10)} height="9" rx="4.5" fill="rgba(255,255,255,0.3)" />
                   )}
+                  {active && <CheckBadge x={x + pieceW / 2} y={112} small={d > 7} />}
                 </g>,
-              ),
-            )}
+              )
+            })}
           </g>
         )}
+
         {visual === 'circle' && (
           <g>
+            <circle cx="160" cy="110" r="98" fill="url(#trayRecess)" stroke="#c7bca6" strokeWidth="2.5" />
             {d === 1 ? (
-              renderSelectableGroup(0, <circle cx="160" cy="110" r="90" fill={fill(0)} stroke="#352554" strokeWidth="2" />)
+              renderSelectableGroup(0, <circle cx="160" cy="110" r="88" fill={fillUrl(0)} stroke="#0f2439" strokeWidth="2.2" />)
             ) : (
-              Array.from({ length: d }, (_, i) =>
-                renderSelectableGroup(
+              Array.from({ length: d }, (_, i) => {
+                const active = selected.includes(i)
+                const midAngle = ((i + 0.5) * Math.PI * 2) / d - Math.PI / 2
+                const pop = active ? 4.5 * reveal : 0
+                const dx = Math.cos(midAngle) * pop
+                const dy = Math.sin(midAngle) * pop
+                return renderSelectableGroup(
                   i,
-                  <g key={i}>
+                  <g key={i} transform={`translate(${dx}, ${dy})`}>
                     <path
-                      d={sector(160, 110, 90, i, d)}
-                      fill={fill(i)}
-                      opacity={selected.includes(i) ? 0.35 + 0.65 * reveal : 1}
-                      stroke="#352554"
+                      d={sector(160, 110, 86, i, d)}
+                      fill={fillUrl(i)}
+                      opacity={active ? 0.38 + 0.62 * reveal : 1}
+                      stroke="#0f2439"
                       strokeWidth="2"
                     />
-                    {selected.includes(i) && (
-                      <text
-                        x={160 + 55 * Math.cos(((i + 0.5) * Math.PI * 2) / d - Math.PI / 2)}
-                        y={116 + 55 * Math.sin(((i + 0.5) * Math.PI * 2) / d - Math.PI / 2)}
-                        textAnchor="middle"
-                        fill="white"
-                        fontSize="22"
-                      >
-                        ✓
-                      </text>
+                    {active && (
+                      <CheckBadge
+                        x={160 + 52 * Math.cos(midAngle)}
+                        y={110 + 52 * Math.sin(midAngle)}
+                        small={d > 6}
+                      />
                     )}
                   </g>,
-                ),
-              )
+                )
+              })
             )}
           </g>
         )}
+
         {(visual === 'grid' || visual === 'decimal-percent') && renderGridOrDecimal()}
         {visual === 'line' && renderLine()}
         {visual === 'multi-whole' && renderMultiWhole()}
         {visual === 'equivalence' && renderEquivalence()}
         {visual === 'operation' && renderOperation()}
         {visual === 'compare-bars' && renderCompareBars()}
+
         {visual === 'groups' &&
           Array.from({ length: d }, (_, group) => {
             const columns = d === 1 ? 1 : d === 5 ? 5 : d <= 4 ? 2 : 3
@@ -526,6 +599,7 @@ export function CourseVisual({
             const itemCols = count <= 4 ? count : Math.min(6, Math.ceil(count / 2))
             const itemRows = Math.ceil(count / itemCols)
             const dotR = count > 8 ? 7.5 : count > 4 ? 9.5 : 11
+            const isChosen = selected.includes(group)
             return renderSelectableGroup(
               group,
               <g key={group}>
@@ -534,10 +608,10 @@ export function CourseVisual({
                   y={y}
                   width={width}
                   height={height}
-                  rx="12"
-                  fill={selected.includes(group) ? '#e7ddff' : '#f4f1ea'}
-                  stroke={selected.includes(group) ? '#7138ef' : '#8c839b'}
-                  strokeWidth="2"
+                  rx="14"
+                  fill={isChosen ? '#e8f0fe' : 'url(#trayRecess)'}
+                  stroke={isChosen ? '#1d5bd6' : '#baaF98'}
+                  strokeWidth={isChosen ? '2.5' : '1.8'}
                 />
                 {Array.from({ length: count }, (_, i) => {
                   const col = i % itemCols
@@ -546,13 +620,14 @@ export function CourseVisual({
                   const py = y + 18 + ((row + 0.5) * (height - 44)) / itemRows
                   return (
                     <g key={i} transform={`translate(${px}, ${py})`}>
-                      <circle r={dotR} fill="#e94b5c" />
-                      <path d={`M0 ${-dotR + 1} Q-3 ${-dotR - 10} 7 ${-dotR - 7}`} stroke="#23734b" strokeWidth="3.2" fill="none" />
+                      <circle r={dotR} fill="#e85d2a" stroke="#99320c" strokeWidth="1.4" />
+                      <circle cx={-dotR * 0.28} cy={-dotR * 0.28} r={dotR * 0.28} fill="rgba(255,255,255,0.45)" />
+                      <path d={`M0 ${-dotR + 1} Q-3 ${-dotR - 9} 6 ${-dotR - 6}`} stroke="#138a63" strokeWidth="3" fill="none" strokeLinecap="round" />
                     </g>
                   )
                 })}
-                <text x={x + width / 2} y={y + height - 10} textAnchor="middle" fontSize="13" fontWeight="800" fill="#102b5c">
-                  {selected.includes(group) ? '✓ ' : ''}
+                <text x={x + width / 2} y={y + height - 10} textAnchor="middle" fontSize="13" fontWeight="900" fill="#0f2439">
+                  {isChosen ? '✓ ' : ''}
                   {perGroup} nesne
                 </text>
               </g>,
@@ -618,12 +693,7 @@ export function CourseVisual({
               >
                 Bir kare seç
               </button>
-              <button
-                type="button"
-                className="button secondary"
-                onClick={handleSelectRow10}
-                disabled={n + 10 > d}
-              >
+              <button type="button" className="button secondary" onClick={handleSelectRow10} disabled={n + 10 > d}>
                 On kare seç (1 satır)
               </button>
               <button

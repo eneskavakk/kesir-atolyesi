@@ -1,53 +1,29 @@
-# Kesir Atölyesi — Görsel Sistem
-
-Bu dosya, 8 Ekim 2026 tarihinde sağlanan iki Kesir Atölyesi proje posteri referans alınarak güncellenmiştir.
+# Kesir Atölyesi — Görsel Sistem (Fiziksel Montessori & Bilim Atölyesi)
 
 ## Yön
 
-- 3–4. sınıf öğrencileri için neşeli, temiz, yuvarlak ve güven veren eğitim ürünü.
-- Sıcak kırık beyaz zemin; beyaz, ince çizgili ve yumuşak gölgeli kartlar.
-- Büyük fakat kompakt yerleşime oturan lacivert yuvarlak başlıklar.
-- Ana etkileşim rengi mor; mint, sarı ve coral destek renkleri.
-- Kesir modelleri her zaman matematiksel veriden üretilen SVG olmalıdır.
+- 3, 4 ve 5. sınıf öğrencileri ve akademik değerlendirme için fiziksel, dokunsal (tactile) Montessori ahşap-seramik-pirinç matematik atölyesi.
+- AI-mor (`#7138ef`) şablon estetiği tamamen terk edilmiştir.
+- Sıcak huş ağacı/kağıt atölye zemini (`#f6f4ee`), **Double-Bezel (Doppelrand)** tepsi çerçeveleri (`#eae4d7` dış yuva + `#ffffff` iç çekirdek).
+- Fiziksel 3B mekanik basma hissi veren kiremit/tangelo (`#e85d2a`) ana eylem tuşları; kobalt mavi (`#1d5bd6`) ve botanik zümrüt (`#138a63`) matematiksel parça kodlaması.
+- Kesir modelleri her zaman matematiksel veriden üretilen çok katmanlı, pahlı (beveled) ve gölgeli kesin SVG bileşenleridir.
 
 ## Tokenlar
 
 | Rol | Değer |
 |---|---|
-| Başlık / lacivert | `#0d2a5e` |
-| Mor / ana eylem | `#7138ef` |
-| Açık mor | `#f1eaff` |
-| Mint | `#68dfc0` |
-| Sarı | `#ffc43d` |
-| Coral | `#ff7887` |
-| Zemin | `#fffdf8` |
-| Çizgi | `#dde5ef` |
-| Gövde metni | `#58708c` |
+| Derin Mürekkep / Lacivert | `#0f2439` |
+| Ana Eylem (Tangelo / Kiremit) | `#e85d2a` (alt dudak `#b23d12`) |
+| Birincil Kesir Parçası (Kobalt) | `#1d5bd6` (alt dudak `#123e99`) |
+| Denklik / Doğrulama (Zümrüt) | `#138a63` |
+| Tam Bütün / Yıldız (Kehribar) | `#f2a918` |
+| Atölye Zemini | `#f6f4ee` |
+| Doppelrand Çerçeve | `#eae4d7` / `#d7cfbe` |
+| İkincil Metin | `#475b70` |
 
-## Tipografi
+## Bileşen Mimarisi
 
-- Başlık: Baloo 2, 700–800.
-- Gövde ve UI: Nunito, 400–800.
-- Başlık satır aralığı yaklaşık `0.9–1.05`; gövde satır aralığı `1.45–1.6`.
-
-## Bileşenler
-
-- Ana buton: mor yüzey, beyaz metin, 12 px radius, hafif mor gölge.
-- İkincil buton: beyaz yüzey, açık mor kenarlık, mor metin.
-- Kart: beyaz yüzey, 16–20 px radius, 1 px açık çizgi, düşük yoğunluklu lacivert gölge.
-- Aktif menü: mor metin ve 3 px alt çizgi.
-- Seçili kesir parçası: mor; boş parça: açık gri; ikisi de lacivert kontur.
-- Başarı: mint/yeşil; ipucu: açık sarı; yeniden çalışma: açık coral.
-
-## Responsive
-
-- Masaüstü içerik çerçevesi en fazla 1080 px.
-- 820 px altında iki sütunlu çalışma alanları tek sütuna iner.
-- 580 px altında ders kartları tek sütun olur.
-- Dokunma hedefleri en az 44 px; 390 px görünümde yatay taşma olmamalıdır.
-
-## Varlıklar
-
-- `/public/assets/mascot-girl-fraction.png`: başlangıç maskotu, doğru 3/4 modeli.
-- `/public/assets/mascot-boy-success.png`: sonuç maskotu.
-- UI ikonları Lucide ailesinden seçilir; yeni emoji veya özel CSS ikon çizimi yapılmaz.
+- **Yüzen Ada Menüsü (Floating Pill Dock):** Üstten ayrık, yuvarlatılmış kapsül menü ve yay fiziğiyle kayan aktif sekme göstergesi.
+- **Double-Bezel Tezgâh Kartları:** Dış ahşap/taş yuva içinde yükseltilmiş beyaz çalışma yüzeyi.
+- **Fiziksel 3B Tuşlar:** `999px` tam hap form, 4px alt kenar dudağı ve `:active` durumunda mekanik aşağı basılma.
+- **Saha Modelleri:** Radyal ayrılan dilimler (exploded wedges), sıvı ölçü beheri, lazer hizalamalı kesir duvarı ve hareketli kefeli pirinç terazi.
