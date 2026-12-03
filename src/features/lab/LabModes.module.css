@@ -1,0 +1,309 @@
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin: 1.2rem 0 1.4rem;
+}
+
+.tab {
+  min-height: 52px;
+  padding: .65rem 1.05rem;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: white;
+  color: var(--navy);
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font-weight: 800;
+  font-size: .92rem;
+  cursor: pointer;
+  transition: transform .15s ease, border-color .15s ease, background .15s ease;
+}
+
+.tab:hover {
+  border-color: var(--purple-2);
+  transform: translateY(-1px);
+}
+
+.tab[aria-selected="true"] {
+  border-color: var(--purple);
+  background: var(--purple);
+  color: white;
+  box-shadow: 0 6px 14px rgba(113, 56, 239, .22);
+}
+
+.proofCard {
+  margin-top: 1.25rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: 16px;
+  border: 1px solid #dfd2fa;
+  background: #f5f0ff;
+  display: flex;
+  gap: .85rem;
+  align-items: flex-start;
+}
+
+.proofIcon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--purple);
+  color: white;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.proofCard strong {
+  display: block;
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+}
+
+.proofCard p {
+  margin: .2rem 0 0;
+  color: #465772;
+  font-size: .94rem;
+  line-height: 1.5;
+}
+
+.doubleTrayToggle {
+  margin-top: 1rem;
+  padding: .75rem .9rem;
+  border-radius: 13px;
+  border: 1px solid var(--line);
+  background: #faf8ff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+}
+
+.doubleTrayToggle span {
+  font-size: .82rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.doubleTrayGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  width: 100%;
+}
+
+.trayBox {
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  padding: .9rem;
+  background: #fffdf9;
+  text-align: center;
+  display: grid;
+  gap: .45rem;
+}
+
+.trayBox strong {
+  font-family: var(--font-display);
+  color: var(--navy);
+  font-size: 1rem;
+}
+
+.trayControls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .35rem;
+}
+
+.trayControls button {
+  min-width: 40px;
+  min-height: 40px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 9px;
+  background: white;
+  color: var(--navy);
+  font-weight: 900;
+  font-size: .82rem;
+  cursor: pointer;
+}
+
+.trayControls button[aria-pressed="true"] {
+  background: var(--purple);
+  border-color: var(--purple);
+  color: white;
+}
+
+.labSection {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: white;
+  padding: 1.35rem;
+  box-shadow: var(--shadow-card);
+  display: grid;
+  gap: 1.25rem;
+}
+
+.labHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.labHeader h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  color: var(--navy);
+  font-size: 1.45rem;
+}
+
+.labHeader p {
+  margin: .2rem 0 0;
+  color: var(--muted);
+  font-size: .92rem;
+}
+
+.pillRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  align-items: center;
+}
+
+.pillBtn {
+  min-height: 44px;
+  padding: .45rem .85rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 11px;
+  background: white;
+  color: var(--navy);
+  font-weight: 900;
+  font-size: .86rem;
+  cursor: pointer;
+}
+
+.pillBtn[aria-pressed="true"] {
+  background: var(--purple);
+  border-color: var(--purple);
+  color: white;
+}
+
+.slicerVisual {
+  border-radius: 16px;
+  border: 1px solid #dfd2fa;
+  background: #faf8ff;
+  padding: 1rem;
+}
+
+.slicerVisual svg {
+  width: 100%;
+  max-height: 220px;
+  display: block;
+}
+
+.wallWrap {
+  position: relative;
+  display: grid;
+  gap: .45rem;
+}
+
+.wallRow {
+  display: grid;
+  grid-template-columns: 70px minmax(0, 1fr);
+  gap: .6rem;
+  align-items: center;
+}
+
+.wallLabel {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: .92rem;
+  color: var(--navy);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.wallTrack {
+  display: grid;
+  gap: 2px;
+  height: 38px;
+}
+
+.wallCell {
+  min-height: 36px;
+  border: 1.5px solid #48386b;
+  border-radius: 7px;
+  background: #f5f2fa;
+  color: var(--navy);
+  font-weight: 800;
+  font-size: .78rem;
+  cursor: pointer;
+  padding: 0;
+  transition: background .15s ease, color .15s ease;
+}
+
+.wallCellActive {
+  background: var(--purple);
+  color: white;
+}
+
+.wallCellMatch {
+  background: #179b73;
+  border-color: #0e6349;
+  color: white;
+}
+
+.percentGridLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.hundredSvg {
+  width: min(100%, 340px);
+  margin: 0 auto;
+  display: block;
+}
+
+.metricStack {
+  display: grid;
+  gap: .75rem;
+}
+
+.metricBox {
+  padding: .9rem 1rem;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: #fbfaff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.metricBox span {
+  font-size: .85rem;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.metricBox strong {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  color: var(--navy);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 780px) {
+  .doubleTrayGrid,
+  .percentGridLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .wallRow {
+    grid-template-columns: 54px minmax(0, 1fr);
+  }
+}

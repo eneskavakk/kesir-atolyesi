@@ -1,0 +1,51 @@
+.foodFigure { width: min(100%, 25rem); margin: 0; display: grid; place-items: center; }
+.foodSvg { width: min(100%, 22rem); max-height: 17rem; overflow: visible; filter: drop-shadow(0 13px 13px rgba(71, 43, 32, .12)); }
+.foodCaption { margin-top: -.4rem; color: var(--muted); font-size: .88rem; text-align: center; text-wrap: pretty; }
+.compact .foodSvg { width: min(100%, 14rem); max-height: 12rem; }
+.compact .foodCaption { max-width: 16rem; font-size: .78rem; }
+.shadow { fill: rgba(71, 43, 32, .10); }
+.foodInteractive { cursor: pointer; outline: none; transform-origin: center; }
+.foodInteractive:hover { filter: brightness(1.035) saturate(1.05); }
+.foodInteractive:focus-visible > :first-child { stroke: var(--focus); stroke-width: 7; }
+.foodEmpty { fill: #f3efe9; stroke: #9b8b7d; stroke-width: 2.6; stroke-dasharray: 5 4; }
+.foodEmptyInner { fill: #fffdf9; stroke: #c8b9aa; stroke-width: 2; }
+.pizzaCrust { fill: #cf7a38; stroke: #693b2b; stroke-width: 2.7; }
+.pizzaCheese { fill: #f8cc52; stroke: #693b2b; stroke-width: 2; }
+.pepperoni { fill: #d6534f; stroke: #8f3133; stroke-width: 1.7; }
+.herb { fill: #42945b; }
+.orangeRind { fill: #e97918; stroke: #9f4f13; stroke-width: 2.7; }
+.orangeFlesh { fill: #ffb229; stroke: #c76515; stroke-width: 2; }
+.orangeVein { fill: none; stroke: #fff2c5; stroke-width: 2.3; stroke-linecap: round; }
+.orangeCore { fill: #fff0bd; stroke: #c76515; stroke-width: 2; }
+.chocolatePiece { fill: #75422e; stroke: #42281f; stroke-width: 2.7; }
+.chocolateInset { fill: #98624a; stroke: #603826; stroke-width: 1.5; }
+.chocolateShine { fill: none; stroke: #c38b70; stroke-width: 1.4; opacity: .75; }
+.cakeLayer { fill: #e78d97; stroke: #6e3b50; stroke-width: 2.7; }
+.frosting { fill: #fff0df; stroke: #8e5b62; stroke-width: 1.8; }
+.cakeCream { fill: none; stroke: #fff0df; stroke-width: 7; }
+.berry { fill: #cf3d5b; stroke: #7e2840; stroke-width: 1.5; }
+.pieceIcon { width: 56px; height: 56px; filter: drop-shadow(0 5px 6px rgba(66, 40, 28, .13)); }
+.dragActivity { width: 100%; display: grid; gap: 1rem; }
+.dragInstructions { display: flex; align-items: center; gap: .55rem; padding: .7rem .9rem; border-radius: 12px; background: var(--sun-soft); color: var(--navy); font-weight: 800; font-size: .9rem; }
+.dragLayout { display: grid; grid-template-columns: minmax(13rem, .8fr) minmax(17rem, 1.2fr); gap: 1rem; align-items: stretch; }
+.pantry, .dropZone { min-width: 0; border-radius: 18px; padding: 1rem; }
+.pantry { background: #fff8ee; border: 1.5px solid #f0dbc2; }
+.dropZone { display: grid; place-items: center; align-content: start; background: #f8f5ff; border: 2px dashed #c6aff9; transition: background .2s ease, border-color .2s ease, transform .2s ease; }
+.dropZoneOver { background: var(--purple-soft); border-color: var(--purple); transform: scale(1.012); }
+.miniLabel { justify-self: start; color: var(--navy); font-weight: 900; font-size: .83rem; }
+.pieceGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin-top: .75rem; }
+.dragPiece { min-width: 0; min-height: 92px; padding: .45rem; display: grid; place-items: center; gap: .15rem; border: 1.5px solid #ead5bc; border-radius: 14px; background: white; color: var(--navy); font-weight: 900; font-size: .75rem; cursor: grab; box-shadow: 0 6px 14px rgba(93, 57, 34, .07); transition: transform .18s ease, box-shadow .18s ease; }
+.dragPiece:hover:not(:disabled) { transform: translateY(-3px) rotate(-1deg); box-shadow: 0 9px 18px rgba(93, 57, 34, .12); }
+.dragPiece:active:not(:disabled) { cursor: grabbing; transform: scale(.98); }
+.dragPiece:disabled { background: #f2ede7; opacity: .48; }
+.targetStatus { min-height: 36px; padding: .5rem .75rem; display: inline-flex; align-items: center; gap: .4rem; border-radius: 10px; background: white; color: var(--muted); font-weight: 900; font-size: .84rem; }
+.targetComplete { background: var(--mint-soft); color: #126f55; }
+@media (max-width: 700px) {
+  .dragLayout { grid-template-columns: 1fr; }
+  .pieceGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .dragPiece { min-height: 82px; }
+  .pieceIcon { width: 46px; height: 46px; }
+}
+@media (max-width: 460px) {
+  .pieceGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

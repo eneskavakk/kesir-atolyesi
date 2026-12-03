@@ -1,0 +1,161 @@
+.page { width: min(1080px, calc(100% - 40px)); margin: 0 auto; padding: 38px 0 64px; font-size: 18px; line-height: 1.6; }
+.page h1, .page h2, .page h3 { font-family: var(--font-display); color: var(--navy); line-height: 1.14; }
+.page h1 { font-size: clamp(34px, 4.6vw, 54px); margin: 10px 0 16px; letter-spacing: -.025em; }
+.page h2 { font-size: clamp(26px, 3vw, 34px); margin: 10px 0 18px; }
+.page p { margin: 10px 0 20px; }
+.eyebrow { text-transform: uppercase; letter-spacing: .09em; font-weight: 900; font-size: 12px; color: #6441a0; }
+.mapHeader { padding: 8px 0 22px; }
+.mapHeader > p:last-child { color: #4f6079; margin-bottom: 8px; }
+.gradeTabs { display: flex; gap: 10px; margin: 0 0 24px; }
+.gradeTabs button { display: flex; gap: 3px; flex-direction: column; padding: 13px 28px; min-height: 74px; min-width: 148px; border: 1.5px solid #ddd5e8; border-radius: 14px; color: var(--ink); background: white; text-align: left; cursor: pointer; }
+.gradeTabs strong { font-size: 20px; }
+.gradeTabs button > span { display: flex; align-items: center; gap: 5px; font-size: 12px; color: #625a73; }
+.gradeTabs button[aria-pressed="true"] { border-color: #7138ef; background: #7138ef; color: white; box-shadow: 0 5px 0 #5221b9; }
+.gradeTabs button[aria-pressed="true"] > span { color: white; }
+.courseHero { background: #f0eaff; border: 1px solid #dfd2fa; border-radius: 22px; display: grid; grid-template-columns: 1.35fr .8fr; padding: 28px 36px; gap: 30px; align-items: center; }
+.courseHero h2 { font-size: clamp(30px, 4vw, 43px); margin-top: 18px; }
+.courseHero p { max-width: 550px; color: #4d4365; }
+.badge { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; color: #563289; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13px; font-weight: 800; color: #54406e; margin: 18px 0 24px; }
+.heroModel { background: #fffdf8; padding: 12px 24px 20px; border: 1px solid #dfd2fa; border-radius: 40% 40% 20px 20px; text-align: center; }
+.heroModel .visualCaption, .heroModel .readout { display: none; }
+.heroModel .model { max-height: 215px; }
+.heroNote { font-size: 14px; font-weight: 900; color: #5a348f; }
+.progressRow { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px 20px; padding: 30px 0 10px; }
+.progressRow > div { display: grid; }
+.progressRow strong { font-size: 22px; }
+.progressRow span { font-size: 14px; color: #53647c; }
+.progressRow > span { font-weight: 900; color: #573091; }
+.progressRow progress { grid-column: 1 / -1; width: 100%; height: 9px; border: 0; border-radius: 99px; overflow: hidden; background: #ece7f2; }
+.progressRow progress::-webkit-progress-bar { background: #ece7f2; }
+.progressRow progress::-webkit-progress-value { background: #7138ef; border-radius: 99px; }
+.progressRow progress::-moz-progress-bar { background: #7138ef; }
+.topicSection { margin-top: 34px; }
+.topicHeader { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 18px; }
+.sectionNumber { flex-shrink: 0; background: #f1eaff; color: #6540a2; border-radius: 14px; width: 50px; height: 50px; display: grid; place-items: center; font-weight: 900; }
+.topicHeader h2 { font-size: 25px; margin: 1px 0 8px; }
+.topicHeader p { color: #53647c; font-size: 15px; margin: 0; }
+.lessonGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.lessonCard { background: white; border: 1px solid #dfdce7; border-radius: 16px; padding: 22px; color: var(--ink); text-decoration: none; display: flex; flex-direction: column; transition: border-color .18s, box-shadow .18s; min-height: 222px; }
+.lessonCard:hover { border-color: #9a78cd; box-shadow: 0 7px 22px #3724580c; }
+.lessonCard h3 { font-size: 24px; margin: 22px 0 10px; }
+.lessonCard > p { font-size: 16px; color: #52627b; margin: 0 0 22px; }
+.cardTop { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 7px; font-size: 12px; font-weight: 900; color: #645073; }
+.cardTop > span:last-child { display: inline-flex; gap: 4px; align-items: center; }
+.cardLink { margin-top: auto; display: flex; justify-content: space-between; font-size: 16px; font-weight: 900; color: #6332b5; }
+.sources { margin-top: 40px; border-top: 1px solid #ded8e6; padding: 22px 0; font-size: 14px; color: #52627b; }
+.sources summary { cursor: pointer; min-height: 44px; font-weight: 900; color: #3e3751; }
+.sources summary svg { vertical-align: middle; margin-right: 5px; }
+.comingSoon { background: #f3eff9; border: 1px solid #ded5ec; text-align: center; border-radius: 24px; padding: 60px 24px; margin: 40px 0; }
+.comingIcon { display: inline-grid; place-items: center; width: 90px; height: 90px; border-radius: 24px; background: white; color: #7138ef; }
+.comingSoon h2 { font-size: 46px; }
+.comingSoon p { color: #5d5470; }
+.back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; text-decoration: none; font-size: 15px; font-weight: 900; }
+.lessonHeader { padding: 15px 0 26px; }
+.lessonHeader h1 { font-size: clamp(30px, 4vw, 46px); }
+.lessonHeader > p:not(.eyebrow) { font-size: 17px; color: #53647c; }
+.bookLabel { display: inline-flex; gap: 8px; align-items: center; color: #5c4e72; font-size: 14px; }
+.stepper { display: flex; gap: 8px; margin-bottom: 24px; }
+.stepper button { flex: 1; min-width: 0; min-height: 64px; display: flex; gap: 8px; align-items: center; justify-content: center; background: #fff; border: 1px solid #ded6e9; border-radius: 12px; color: #513c70; font-size: 14px; font-weight: 900; cursor: pointer; padding: 8px; }
+.stepper button > span { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #f1eaff; flex-shrink: 0; }
+.stepper button[aria-current] { background: #7138ef; color: white; border-color: #7138ef; }
+.stepper button[aria-current] span { color: #7138ef; }
+.lessonBody { padding: 28px; background: #fff; border: 1px solid #dedce5; border-radius: 22px; min-height: 430px; }
+.lessonBody:focus { outline: none; }
+.sceneTop { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: #685081; font-size: 13px; }
+.sceneTop > span { text-transform: uppercase; font-weight: 900; letter-spacing: .05em; }
+.sceneGrid, .example { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: center; min-height: 330px; }
+.sceneCopy p { font-size: 20px; line-height: 1.7; }
+.visual { width: 100%; min-width: 0; text-align: center; }
+.model { display: block; width: min(100%, 360px); max-height: 310px; margin: 0 auto; }
+.readout { display: flex; align-items: center; justify-content: center; gap: 15px; margin: 12px 0; }
+.readout > div { display: grid; text-align: left; }
+.readout strong { text-transform: capitalize; }
+.readout > div > span { font-size: 14px; color: #625477; }
+.bridgeBadges { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 8px auto 4px; }
+.bridgeBadges > span { min-width: 84px; padding: 7px 12px; border-radius: 12px; background: #f2ecfd; border: 1px solid #dfd2fa; display: grid; gap: 1px; text-align: center; }
+.bridgeBadges small { font-size: 11px; font-weight: 800; color: #5b4a78; text-transform: uppercase; letter-spacing: .04em; }
+.bridgeBadges strong { font-size: 17px; font-weight: 900; color: var(--navy); font-variant-numeric: tabular-nums; }
+.svgInteractive { cursor: pointer; }
+.svgInteractive:hover { filter: brightness(.97); }
+.visualCaption { font-size: 14px; color: #58647c; margin: 12px auto !important; max-width: 370px; }
+.sceneDots { display: flex; gap: 8px; margin: 20px 0; }
+.sceneDots button { width: 44px; height: 44px; border-radius: 50%; background: #f2edf9; border: 1px solid #d5c7e8; color: #5d398d; cursor: pointer; }
+.sceneDots button[aria-current] { background: #7138ef; color: white; border-color: #7138ef; }
+.playerControls { border-top: 1px solid #e6dfed; padding-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.playerControls button { font-size: 14px; }
+.speed { margin-left: auto; display: flex; gap: 8px; font-size: 14px; align-items: center; }
+.speed select { min-height: 44px; padding: 7px; border: 1px solid #dbd1e5; background: white; border-radius: 9px; color: #513c70; }
+.small { font-size: 14px; color: #645371; }
+.memory { display: flex; align-items: flex-start; gap: 14px; padding: 20px; background: #fff6d9; border: 1px solid #efe0ad; border-radius: 14px; margin: 26px 0 8px; }
+.memory > svg { flex-shrink: 0; color: #775712; margin-top: 3px; }
+.memory strong { color: #684e15; }
+.memory p { margin: 5px 0 0; font-size: 17px; }
+.actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 24px; }
+.question { max-width: 750px; margin: 10px auto; }
+.options { display: grid; gap: 12px; margin: 26px 0; }
+.options button { min-height: 60px; padding: 14px; text-align: left; display: flex; align-items: center; gap: 12px; background: white; border: 1.5px solid #dcd4e8; border-radius: 12px; color: var(--ink); font-weight: 800; cursor: pointer; }
+.options button > span { flex-shrink: 0; width: 30px; height: 30px; background: #f1eaff; color: #613aa0; border-radius: 8px; display: grid; place-items: center; font-size: 14px; }
+.options button[aria-pressed="true"] { background: #f2ecfd; border-color: #7138ef; box-shadow: inset 4px 0 #7138ef; }
+.options button:disabled { opacity: 1; cursor: default; }
+.feedback { padding: 18px; border-radius: 12px; border: 1px solid #e7d597; background: #fff8df; color: #5e4d20; }
+.correct { background: #e7f8ee; color: #165d3b; border-color: #a8d8b9; }
+.example ol { padding-left: 26px; }
+.example li { padding: 7px 0 10px 6px; }
+.example li::marker { font-weight: 900; color: #7138ef; }
+.activity { text-align: center; }
+.activity > p { max-width: 680px; margin-inline: auto; }
+.activity .visual { max-width: 600px; margin-inline: auto; }
+.pieceControls { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 20px auto; }
+.pieceControls > button { min-width: 46px; min-height: 46px; border: 1.5px solid #cdbfdf; border-radius: 9px; background: white; color: #53337f; padding: 8px; font-weight: 900; cursor: pointer; }
+.pieceControls > button[aria-pressed="true"] { background: #7138ef; color: white; border-color: #7138ef; }
+.gridControls { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.gridControls > span { flex-basis: 100%; font-size: 14px; color: #625477; }
+.completion { max-width: 680px; margin: 24px auto; text-align: center; }
+.completion > svg { color: #237449; }
+.completion .actions { justify-content: center; }
+.proofSummary { margin: 20px auto 8px; padding: 16px 20px; border-radius: 16px; background: #f2ecfd; border: 1px solid #dfd2fa; text-align: left; display: grid; gap: 6px; }
+.proofSummary strong { display: inline-flex; align-items: center; gap: 6px; color: #563289; font-size: 15px; }
+.proofSummary p { margin: 0; font-size: 16px; color: var(--navy); font-weight: 700; }
+.proofSummary small { font-size: 14px; color: #53647c; }
+.sourceNote { font-size: 13px; color: #5c6679; padding: 8px 0; }
+@media (max-width: 800px) {
+  .lessonGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .courseHero { padding: 24px; gap: 12px; }
+  .heroModel { padding: 10px; }
+  .sceneGrid, .example { grid-template-columns: 1fr; }
+  .sceneCopy p { font-size: 19px; }
+  .stepper button { flex-direction: column; font-size: 12px; gap: 4px; }
+}
+@media (max-width: 540px) {
+  .page { width: calc(100% - 24px); padding-top: 22px; }
+  .gradeTabs { gap: 7px; }
+  .gradeTabs button { flex: 1; min-width: 0; padding: 12px 7px; }
+  .gradeTabs strong { font-size: 18px; }
+  .gradeTabs button > span { font-size: 10px; white-space: nowrap; }
+  .courseHero { grid-template-columns: 1fr; padding: 23px; }
+  .heroModel { display: none; }
+  .lessonGrid { grid-template-columns: 1fr; }
+  .lessonCard { min-height: 190px; }
+  .topicHeader { gap: 10px; }
+  .topicHeader h2 { font-size: 23px; }
+  .sectionNumber { width: 38px; height: 42px; font-size: 15px; }
+  .progressRow span { font-size: 12px; }
+  .lessonBody { padding: 18px 14px; border-radius: 15px; }
+  .stepper { gap: 4px; }
+  .stepper button { padding: 6px 2px; font-size: 10px; }
+  .playerControls .button { padding: 10px; }
+  .playerControls { gap: 7px; }
+  .speed { margin-left: 0; }
+  .sceneGrid { gap: 8px; }
+  .actions > .button { flex: 1 1 auto; }
+  .memory { padding: 15px; }
+  .comingSoon h2 { font-size: 36px; }
+}
+.contrast { margin: 28px 0; padding-top: 16px; border-top: 1px solid #e6dfed; }
+.contrast h3 { font-size: 23px; }
+.contrast > div { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.contrast figure { margin: 0; min-width: 0; }
+.contrast svg { display: block; width: 100%; }
+.contrast figcaption { font-size: 15px; margin-top: 10px; }
+@media (max-width: 540px) { .contrast > div { grid-template-columns: 1fr; } }

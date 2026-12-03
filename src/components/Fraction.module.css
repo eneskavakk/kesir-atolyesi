@@ -1,0 +1,4 @@
+.fraction { display: inline-grid; grid-template-rows: 1fr 2px 1fr; place-items: center; min-width: 2rem; line-height: 1; vertical-align: middle; font-weight: 800; color: var(--ink); }
+.line { width: 100%; min-width: 1.8rem; height: 2px; background: currentColor; }
+.large { font-size: clamp(2rem, 6vw, 3.4rem); min-width: 3.5rem; }
+.large .line { height: 4px; }
